@@ -12,12 +12,10 @@ jobs:
         with: { gradle-version: '8.12' }
       - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri
       - run: gradle build
+      - run: unzip -l build/libs/cosmetics90-1.0.0.jar | grep -i refmap; unzip -p build/libs/cosmetics90-1.0.0.jar '*refmap*'; echo
       - run: |
-          timeout 300 xvfb-run -a gradle runClient > boot.log 2>&1 || true
-          grep -nE 'ERROR|WARN.*(mixin|c90)|Exception|Caused by|c90|Sound engine|atlas|Crash|FAILED' boot.log | head -150
+          timeout 240 xvfb-run -a gradle runClient > boot.log 2>&1 || true
+          echo ---RESULT---
+          grep -nE '/ERROR|c90|Sound engine|-atlas|Crash|InjectionError|Missing' boot.log | head -60
           echo ---TAIL---
-          tail -40 boot.log
-      - if: always()
-        run: |
-          j=$(find ~/.gradle .gradle -name '*.jar' -path '*yarn*' -name '*minecraft*' 2>/dev/null | grep -v sources | head -20); echo "$j"
-          for f in $j; do if unzip -l $f | grep -q net/minecraft/client/item/ItemModelManager.class; then echo "===JAVAP"; javap -c -p -cp $f net.minecraft.client.item.ItemModelManager; break; fi; done
+          tail -15 boot.log
