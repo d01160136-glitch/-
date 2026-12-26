@@ -13,7 +13,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 /** Swaps the item model on the client only. The server never sees it. */
 @Mixin(ItemModelManager.class)
 public class ItemModelMixin {
-    @Redirect(method = "update", at = @At(value = "INVOKE",
+    @Redirect(method = "update(Lnet/minecraft/client/render/item/ItemRenderState;Lnet/minecraft/item/ItemStack;"
+            + "Lnet/minecraft/item/ModelTransformationMode;Lnet/minecraft/world/World;"
+            + "Lnet/minecraft/entity/LivingEntity;I)V", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/item/ItemStack;get(Lnet/minecraft/component/ComponentType;)Ljava/lang/Object;"))
     private Object c90$model(ItemStack stack, ComponentType<?> type) {
         String category = null;
