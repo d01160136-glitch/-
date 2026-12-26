@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "c90",
+  "version": "1.0.0",
+  "name": "Cosmetics 90",
+  "environment": "client",
+  "entrypoints": { "client": ["ee.c90.Mod"] },
+  "mixins": ["c90.mixins.json"],
+  "depends": { "minecraft": "1.21.4", "fabricloader": ">=0.16.0", "fabric-api": "*", "java": ">=21" }
+}
