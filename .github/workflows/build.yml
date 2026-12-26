@@ -17,3 +17,7 @@ jobs:
           grep -nE 'ERROR|WARN.*(mixin|c90)|Exception|Caused by|c90|Sound engine|atlas|Crash|FAILED' boot.log | head -150
           echo ---TAIL---
           tail -40 boot.log
+      - if: always()
+        run: |
+          j=$(find ~/.gradle .gradle -name '*.jar' -path '*yarn*' -name '*minecraft*' 2>/dev/null | grep -v sources | head -20); echo "$j"
+          for f in $j; do if unzip -l $f | grep -q net/minecraft/client/item/ItemModelManager.class; then echo "===JAVAP"; javap -c -p -cp $f net.minecraft.client.item.ItemModelManager; break; fi; done
