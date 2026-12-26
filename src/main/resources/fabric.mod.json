@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "c90",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "name": "Cosmetics 90",
   "environment": "client",
   "entrypoints": { "client": ["ee.c90.Mod"] },

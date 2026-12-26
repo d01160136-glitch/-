@@ -73,7 +73,7 @@ public class Menu extends Screen {
             int n = list.get(index);
             int x = gridX + (i % cols) * CELL, y = gridY + (i / cols) * CELL;
             context.fill(x, y, x + CELL - 2, y + CELL - 2, Data.get(id) == n ? 0xFF2E7D4F : 0xFF24242C);
-            int size = id.equals("wings") ? 32 : 16;
+            int size = id.equals("wings") ? 64 : 32;
             context.drawTexture(RenderLayer::getGuiTextured, texture(id, n),
                     x + 2, y + 2, 0, 0, 24, 24, size, size, size, size);
             context.drawTextWithShadow(textRenderer, String.valueOf(n), x + 1, y + CELL - 11, 0xFFAAAAAA);
